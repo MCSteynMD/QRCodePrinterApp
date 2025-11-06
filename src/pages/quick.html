@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>QR Label Designer - Quick Print</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/fabric@5.3.0/dist/fabric.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+  
+  <!-- Debug Configuration -->
+  <script>
+    // Set DEBUG to true for development, false for production
+    window.DEBUG = false; // Change to true to enable console logging
+    
+    // Debug logging wrapper
+    window.debugLog = function(...args) {
+      if (window.DEBUG) {
+        console.log(...args);
+      }
+    };
+    
+    window.debugWarn = function(...args) {
+      if (window.DEBUG) {
+        console.warn(...args);
+      }
+    };
+    
+    window.debugError = function(...args) {
+      if (window.DEBUG) {
+        console.error(...args);
+      }
+    };
+  </script>
+</head>
+<body>
+  <div id="app">
+    <aside class="sidebar">
+      <h1>Quick Print</h1>
+      <div class="panel">
+        <h2>Navigation</h2>
+        <div class="row" style="gap:8px;">
+          <a href="runner.html" class="button">Runner</a>
+          <a href="designer.html" class="button">Designer</a>
+          <a href="catalog.html" class="button">Manage Catalog</a>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h2>Lookup</h2>
+        <div class="row" style="gap:8px; align-items:center;">
+          <label style="min-width:110px;">Product code</label>
+          <input id="qpCode" type="text" placeholder="Enter code" style="flex:1;">
+        </div>
+        <div class="row" style="gap:8px; align-items:center; margin-top:8px;">
+          <label style="min-width:110px;">Name</label>
+          <input id="qpName" type="text" placeholder="Resolved name (or type to override)" style="flex:1;">
+        </div>
+        <div class="row" style="gap:8px; align-items:center; margin-top:8px;">
+          <label style="min-width:110px;">Old Code</label>
+          <input id="qpOldCode" type="text" placeholder="Resolved old code" style="flex:1;">
+        </div>
+        <div class="row" style="gap:8px; align-items:center; margin-top:8px;">
+          <label style="min-width:110px;">Bin Location</label>
+          <input id="qpBin" type="text" placeholder="Enter bin" style="flex:1;" required>
+        </div>
+        <div class="row" style="gap:8px; align-items:center; margin-top:8px;">
+          <label style="min-width:110px;">Purchase Order</label>
+          <input id="qpPO" type="text" placeholder="Enter PO" style="flex:1;" required>
+        </div>
+        <div class="row" style="gap:8px; align-items:center; margin-top:8px;">
+          <label style="min-width:110px;">Copies</label>
+          <input id="qpCopies" type="number" min="1" step="1" value="1" style="width:120px;">
+        </div>
+        <div class="row" style="margin-top:10px;">
+          <button id="btnQuickPrint">Print</button>
+        </div>
+        
+      </div>
+    </aside>
+
+    <main class="stage">
+      <div class="rulers">
+        <canvas id="hRuler"></canvas>
+        <div class="workarea">
+          <canvas id="c" width="800" height="500"></canvas>
+        </div>
+        <canvas id="vRuler"></canvas>
+      </div>
+      <div class="status" id="status"></div>
+    </main>
+  </div>
+
+  <script src="../js/quick.js"></script>
+</body>
+</html>
+
+

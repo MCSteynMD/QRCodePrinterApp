@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>QR Label Designer - Catalog</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/styles.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+  
+  <!-- Debug Configuration -->
+  <script>
+    // Set DEBUG to true for development, false for production
+    window.DEBUG = false; // Change to true to enable console logging
+    
+    // Debug logging wrapper
+    window.debugLog = function(...args) {
+      if (window.DEBUG) {
+        console.log(...args);
+      }
+    };
+    
+    window.debugWarn = function(...args) {
+      if (window.DEBUG) {
+        console.warn(...args);
+      }
+    };
+    
+    window.debugError = function(...args) {
+      if (window.DEBUG) {
+        console.error(...args);
+      }
+    };
+  </script>
+</head>
+<body>
+  <div id="app">
+    <aside class="sidebar">
+      <h1>Manage Catalog</h1>
+      <div class="panel">
+        <h2>Navigation</h2>
+        <div class="row" style="gap:8px;">
+          <a href="runner.html" class="button">Runner</a>
+          <a href="designer.html" class="button">Designer</a>
+          <a href="quick.html" class="button">Quick Print</a>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h2>Items</h2>
+        <div class="row" style="gap:8px;">
+          <input id="catCode" type="text" placeholder="Code" style="width:40%">
+          <input id="catName" type="text" placeholder="Name" style="width:60%">
+        </div>
+        <div class="row" style="gap:8px; margin-top:8px;">
+          <input id="catOldCode" type="text" placeholder="Old Code (optional)" style="width:40%">
+        </div>
+        <div class="row" style="gap:8px; margin-top:8px;">
+          <button id="btnAddItem">Add / Update</button>
+          <button id="btnClearAll" class="danger">Clear All</button>
+          <button id="btnImportFile">Import XLSX/CSV</button>
+          <input type="file" id="catFile" accept=".xlsx,.xls,.csv,application/vnd.ms-excel,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,text/csv" hidden>
+        </div>
+        
+        <div style="max-height:360px; overflow:auto; margin-top:10px; border:1px solid #e5e7eb; border-radius:6px;">
+          <table style="width:100%; font-size:12px;">
+            <thead>
+              <tr style="background:#6e6e6e;"><th style="text-align:left; padding:6px 8px;">Code</th><th style="text-align:left; padding:6px 8px;">Name</th><th style="text-align:left; padding:6px 8px;">Old Code</th><th style="width:60px;"></th></tr>
+            </thead>
+            <tbody id="catalogTable"></tbody>
+          </table>
+        </div>
+      </div>
+
+    </aside>
+
+    <main class="stage">
+      <div class="status" id="status"></div>
+    </main>
+  </div>
+
+  <script src="../js/catalog.js"></script>
+</body>
+</html>
+
+

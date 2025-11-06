@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>QR Label Designer - Designer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/fabric@5.3.0/dist/fabric.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+  
+  <!-- Debug Configuration -->
+  <script>
+    // Set DEBUG to true for development, false for production
+    window.DEBUG = false; // Change to true to enable console logging
+    
+    // Debug logging wrapper
+    window.debugLog = function(...args) {
+      if (window.DEBUG) {
+        console.log(...args);
+      }
+    };
+    
+    window.debugWarn = function(...args) {
+      if (window.DEBUG) {
+        console.warn(...args);
+      }
+    };
+    
+    window.debugError = function(...args) {
+      if (window.DEBUG) {
+        console.error(...args);
+      }
+    };
+  </script>
+</head>
+<body>
+  <div id="gate" style="position:fixed;inset:0;background:#0f172a;color:#e5e7eb;display:flex;align-items:center;justify-content:center;">
+    <div style="border:1px solid #1f2937;padding:24px;border-radius:8px;background:#111827;">
+      <h2 style="margin:0 0 12px 0;font-family:Inter;">Designer Access</h2>
+      <div class="row" style="gap:8px;display:flex;align-items:center;">
+        <input id="gatePass" type="password" placeholder="Password" style="background:#0b1220;border:1px solid #1f2937;color:#e5e7eb;border-radius:6px;padding:8px 10px;">
+        <button id="gateBtn">Enter</button>
+      </div>
+      <small class="muted">Enter admin password to access the designer.</small>
+    </div>
+  </div>
+  <div id="app" style="display:none;">
+    <aside class="sidebar">
+      <h1>Designer</h1>
+      <div class="panel">
+        <h2>Navigation</h2>
+        <div class="row" style="gap:8px;">
+          <a href="runner.html" class="button">Runner</a>
+          <a href="quick.html" class="button">Quick Print</a>
+          <a href="catalog.html" class="button">Manage Catalog</a>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h2>Canvas</h2>
+        <div class="row">
+          <label for="sizePreset">Size</label>
+          <select id="sizePreset">
+            <option value="Custom" selected>Custom</option>
+            <option value="A4">A4 (210x297 mm)</option>
+            <option value="Label100x50">Label 100x50 mm</option>
+            <option value="Label50x30">Label 50x30 mm</option>
+          </select>
+        </div>
+        <div class="row">
+          <label for="bgColor">Background</label>
+          <input id="bgColor" type="color" value="#ffffff">
+        </div>
+        <div class="row" id="customSizeRow">
+          <label for="customWidthMm">W (mm)</label>
+          <input id="customWidthMm" type="number" value="76" min="10" step="1" style="width:90px">
+          <label for="customHeightMm">H (mm)</label>
+          <input id="customHeightMm" type="number" value="51" min="10" step="1" style="width:90px">
+        </div>
+        <div class="row">
+          <label for="dpiSelect">DPI</label>
+          <select id="dpiSelect">
+            <option value="203">203</option>
+            <option value="300" selected>300</option>
+            <option value="600">600</option>
+          </select>
+          <button id="btnApplyCustom">Apply Size</button>
+        </div>
+        <div class="row">
+          <button id="btnClear">Clear</button>
+          <button id="btnDelete">Delete Selected</button>
+        </div>
+      </div>
+
+
+      <div class="panel">
+        <h2>Elements</h2>
+        <div class="row">
+          <button id="btnAddText">Add Text</button>
+          <button id="btnAddDetails">Add Product Details</button>
+        </div>
+        <div class="row">
+          <button id="btnAddLine">Add Line</button>
+          <button id="btnAddBox">Add Box</button>
+        </div>
+        <div class="row">
+          <button id="btnAddCircle">Add Circle</button>
+        </div>
+        <div class="row">
+          <label class="upload">
+            <input type="file" id="imgUpload" accept="image/*,image/svg+xml" multiple hidden>
+            <span>Upload Images / SVG</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h2>Template Tools</h2>
+        <div class="row">
+          <label class="upload">
+            <input type="file" id="xlsxUpload" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" hidden>
+            <span>Load Headers</span>
+          </label>
+        </div>
+        <div class="row">
+          <select id="textPlaceholderSelect" style="flex:1;">
+            <option value="">Select column for text placeholder</option>
+          </select>
+          <button id="btnAddPlaceholder">Add Text Placeholder</button>
+        </div>
+        <div class="row">
+          <select id="qrPlaceholderSelect" style="flex:1;">
+            <option value="">Select column for QR placeholder</option>
+          </select>
+          <button id="btnAddQRPlaceholder">Add QR Placeholder</button>
+        </div>
+        <div class="row">
+          <button id="btnSaveTemplate">Save Template</button>
+          <label class="upload">
+            <input type="file" id="tplLoad" accept="application/json" hidden>
+            <span>Load Template</span>
+          </label>
+        </div>
+        <small class="muted">Load an XLSX file to populate column selectors, then add placeholders.</small>
+      </div>
+
+      <div class="panel">
+        <h2>Selection Style</h2>
+        <div class="row">
+          <label for="selStrokeWidth">Stroke (pt)</label>
+          <input id="selStrokeWidth" type="number" value="1" min="0" step="0.5" style="width:80px">
+          <input id="selStrokeColor" type="color" value="#000000">
+          <button id="btnApplyStroke">Apply</button>
+        </div>
+      </div>
+    </aside>
+
+    <main class="stage">
+      <div class="rulers">
+        <canvas id="hRuler"></canvas>
+        <div class="workarea">
+          <canvas id="c" width="800" height="500"></canvas>
+        </div>
+        <canvas id="vRuler"></canvas>
+      </div>
+      <div class="status" id="status"></div>
+    </main>
+  </div>
+
+  <script src="../js/designer.js"></script>
+</body>
+</html>
+
+

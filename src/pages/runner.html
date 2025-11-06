@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>QR Label Designer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/styles.css">
+  <!-- Fabric.js -->
+  <script src="https://cdn.jsdelivr.net/npm/fabric@5.3.0/dist/fabric.min.js"></script>
+  <!-- qrcode-generator (browser global) -->
+  <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
+  <!-- jsPDF for PDF export -->
+  <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+  
+  <!-- Debug Configuration -->
+  <script>
+    // Set DEBUG to true for development, false for production
+    window.DEBUG = false; // Change to true to enable console logging
+    
+    // Debug logging wrapper
+    window.debugLog = function(...args) {
+      if (window.DEBUG) {
+        console.log(...args);
+      }
+    };
+    
+    window.debugWarn = function(...args) {
+      if (window.DEBUG) {
+        console.warn(...args);
+      }
+    };
+    
+    window.debugError = function(...args) {
+      if (window.DEBUG) {
+        console.error(...args);
+      }
+    };
+  </script>
+</head>
+<body>
+  <div id="app">
+    <aside class="sidebar">
+      <h1>QR Label Runner</h1>
+      <div class="panel">
+        <h2>Navigation</h2>
+        <div class="row" style="gap:8px;">
+          <a href="designer.html" class="button">Designer</a>
+          <a href="quick.html" class="button">Quick Print</a>
+          <a href="catalog.html" class="button">Manage Catalog</a>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h2>Batch (XLSX)</h2>
+        <div class="row">
+          <button id="btnLoadRunnerTpl">Load Template</button>
+          <input type="file" id="tplLoadRunner" accept="application/json" hidden>
+          <button id="btnSelectXlsx">Select XLSX</button>
+          <input type="file" id="csvUpload" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" hidden>
+          <button id="btnBatchGenerate" disabled>Generate PDF</button>
+        </div>
+        <small class="muted">Load a template JSON, select an XLSX file (must include a 10-char code and optional Copies), then Generate PDF.</small>
+      </div>
+
+      <div class="panel">
+        <h2>Settings</h2>
+        <div class="row">
+          <button id="btnChooseDefaultTemplate">Choose Default Template</button>
+          <input type="file" id="defaultTplInput" accept="application/json" hidden>
+        </div>
+        <div class="row" style="margin-top:8px; gap:8px;">
+          <button id="btnUseSavedDefault">Load Saved Default</button>
+          <button id="btnClearSavedDefault">Clear Saved Default</button>
+        </div>
+        <small class="muted">Selecting a template here will save it and auto-load on start.</small>
+      </div>
+
+    </aside>
+
+    <main class="stage">
+      <div class="rulers">
+        <canvas id="hRuler"></canvas>
+        <div class="workarea">
+          <canvas id="c" width="800" height="500"></canvas>
+        </div>
+        <canvas id="vRuler"></canvas>
+      </div>
+      <div class="status" id="status"></div>
+    </main>
+  </div>
+
+  <script src="../js/main.js"></script>
+</body>
+</html>
+
+

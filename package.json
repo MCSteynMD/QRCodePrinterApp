@@ -1,0 +1,34 @@
+{
+  "name": "qr-label-designer",
+  "version": "1.0.0",
+  "description": "QR Label Designer - Web-based application for creating and printing QR code labels",
+  "main": "index.html",
+  "scripts": {
+    "start": "python -m http.server 8000",
+    "serve": "python -m http.server 8000",
+    "launch": "scripts/LaunchWeb.bat",
+    "launch:runner": "scripts/LaunchWeb.bat runner",
+    "launch:designer": "scripts/LaunchWeb.bat designer",
+    "launch:quick": "scripts/LaunchWeb.bat quick",
+    "launch:catalog": "scripts/LaunchWeb.bat catalog"
+  },
+  "keywords": [
+    "qr-code",
+    "label",
+    "designer",
+    "print",
+    "batch",
+    "web-app"
+  ],
+  "author": "Marnus Steyn",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "."
+  },
+  "devDependencies": {},
+  "dependencies": {},
+  "engines": {
+    "node": ">=14.0.0"
+  }
+}
